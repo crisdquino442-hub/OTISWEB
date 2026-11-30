@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OTIS Store: smokings, trajes de gala y accesorios elegantes para mascotas, confeccionados a medida en La Paz, Bolivia.">
+    <meta name="theme-color" content="#1a5bd3">
+    <title>Finalizar Compra | OTIS Store</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="otis-header">
+    <nav class="navbar navbar-expand-lg navbar-dark p-0">
+        <div class="container-xl">
+            <a class="logotipo-empresa navbar-brand" href="index.html">
+                <img src="img/logo.png" alt="OTIS Store" width="92" height="58">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuOtis" aria-controls="menuOtis" aria-expanded="false" aria-label="Menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="menuOtis">
+                <ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li><li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li><li class="nav-item"><a class="nav-link active" href="catalogo.html" aria-current="page">Catálogo</a></li><li class="nav-item"><a class="nav-link" href="recursos.html">Recursos</a></li><li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li></ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="checkout-container">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <aside class="resumen-box">
+                <h2 class="h5 fw-bold mb-3">Resumen del pedido</h2>
+                <div class="resumen-fila"><span>Producto</span><span id="r-producto" class="fw-bold">-</span></div>
+                <div class="resumen-fila"><span>Talla</span><span id="r-talla" class="fw-bold">-</span></div>
+                <div class="resumen-fila"><span>Cantidad</span><span id="r-cantidad" class="fw-bold">-</span></div>
+                <div class="resumen-total"><span>Total</span><span id="r-precio">Bs. 0.00</span></div>
+            </aside>
+        </div>
+
+        <div class="col-lg-8">
+            <section class="form-box" id="checkout-panel-form">
+                <h1 class="h4 fw-bold mb-3">Finalizar Compra</h1>
+                <div id="aviso-sesion-checkout"></div>
+                <div id="checkoutAlerta"></div>
+
+                <form id="formCheckoutOtis">
+                    <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Datos de entrega</h2>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Nombre completo *</label>
+                            <input type="text" class="form-control" id="nombre" placeholder="Ej: Sara Pérez" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Teléfono *</label>
+                            <input type="text" class="form-control" id="telefono" placeholder="Ej: 70012345" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Dirección de entrega *</label>
+                        <input type="text" class="form-control" id="direccion" placeholder="Calle, zona, número de casa" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Ciudad</label>
+                            <input type="text" class="form-control" id="ciudad" value="La Paz">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Correo electrónico</label>
+                            <input type="email" class="form-control" id="correo" placeholder="correo@ejemplo.com">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Nota adicional (nombre de tu mascota o referencia)</label>
+                        <input type="text" class="form-control" id="nota" placeholder="Ej: Para Firulais, entrega por la tarde">
+                    </div>
+
+                    <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Método de pago</h2>
+                    <div class="metodos-pago mb-3">
+                        <label class="metodo-item activo">
+                            <input type="radio" name="pago" value="qr" checked> Pago con QR
+                        </label>
+                        <label class="metodo-item">
+                            <input type="radio" name="pago" value="efectivo"> Efectivo contra entrega
+                        </label>
+                    </div>
+
+                    <div class="qr-preview-box" id="qr-preview-box">
+                        <p class="small fw-bold mb-2">Escanea el QR oficial de OTIS Store para realizar tu transferencia:</p>
+                        <img src="img/qr-pago-666.webp" alt="Código QR para pago" width="190" height="243">
+                    </div>
+
+                    <button type="submit" class="btn otis-btn-rosa w-100 py-3 fw-bold">Confirmar pedido</button>
+                </form>
+            </section>
+
+            <section class="form-box text-center" id="mensaje-exito" style="display: none; border-color: #2ecc71;">
+                <div class="display-3 text-success"><i class="bi bi-check-circle-fill"></i></div>
+                <h2 class="fw-bold mt-2" style="color: #1a5bd3;">¡Pedido registrado con éxito!</h2>
+                <p class="text-muted">Recibimos tu pedido. Nos comunicaremos contigo para coordinar la entrega.</p>
+                <div class="border rounded p-3 bg-light text-start mx-auto mb-4" style="max-width: 440px;">
+                    <p class="mb-1"><strong>Código de orden:</strong> <span id="orden-codigo"></span></p>
+                    <p class="mb-1"><strong>Fecha y hora:</strong> <span id="orden-fecha"></span></p>
+                    <p class="mb-0"><strong>Método de pago:</strong> <span id="orden-metodo"></span></p>
+                </div>
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <button type="button" class="btn otis-btn-azul" onclick="abrirModalAuthOtis('login')">Ver mi historial de compras</button>
+                    <a href="index.html" class="btn otis-btn-rosa">Volver al inicio</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer class="otis-footer">
+    <div class="container-xl">
+        <div class="row g-4 text-start">
+            <div class="col-md-5">
+                <img src="img/logo.png" alt="OTIS Store" width="92" height="58" class="mb-2">
+                <p class="small mb-0">Ropa elegante para mascotas, confeccionada a mano y a medida en La Paz, Bolivia.</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="h6 fw-bold">Navegación</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="recursos.html">Recursos</a></li><li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <h2 class="h6 fw-bold">Contacto</h2>
+                <ul class="list-unstyled small mb-0">
+                    <li><i class="bi bi-geo-alt-fill"></i> La Paz, Bolivia</li>
+                    <li><i class="bi bi-envelope-fill"></i> contacto@otisstore.bo</li>
+                    <li><a href="https://www.instagram.com/otisstore.bo" target="_blank" rel="noopener"><i class="bi bi-instagram"></i> @otisstore.bo</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <p class="small mb-0 text-center">© 2026 OTIS Store. Todos los derechos reservados.</p>
+    </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="js/db.js"></script>
+<script defer src="js/auth-ui.js"></script>
+<script defer src="js/script.js"></script>
+</body>
+</html>
